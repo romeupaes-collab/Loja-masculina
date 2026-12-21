@@ -1,31 +1,21 @@
-
 <?php
 
-$host = getenv('MYSQLHOST');
-$port = getenv('MYSQLPORT');
-$user = getenv('MYSQLUSER');
-$password = getenv('');
-$database = getenv('lojaroupas');
+$host   = getenv('MYSQLHOST')     ?: 'localhost';
+$porta  = getenv('MYSQLPORT')     ?: '3306';
+$usuario = getenv('MYSQLUSER')    ?: 'root';
+$senha  = getenv('MYSQLPASSWORD') ?: '';
+$banco  = getenv('MYSQLDATABASE') ?: 'lojaroupas';
 
 try {
-
-    $conexao = new PDO(
-        "mysql:host=$host;port=$port;dbname=$database;charset=utf8mb4",
-        $user,
-        $password
+    $pdo = new PDO(
+        "mysql:host=$host;port=$porta;dbname=$banco;charset=utf8mb4",
+        $usuario,
+        $senha
     );
 
-    $conexao->setAttribute(
-        PDO::ATTR_ERRMODE,
-        PDO::ERRMODE_EXCEPTION
-    );
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 } catch (PDOException $e) {
-
-    error_log("Erro de conexão com MySQL: " . $e->getMessage());
-
+    error_log("Erro MySQL: " . $e->getMessage());
     die("Não foi possível conectar ao banco de dados.");
 }
-
-
-?>
